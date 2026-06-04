@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salesiano Valparaíso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --azul: #1a2744;
+      --azul2: #2b3f6e;
+      --dorado: #e8a020;
+      --bg: #f5f6fa;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --border: #e2e6ee;
+      --green: #1a7a3c;
+      --red: #c0392b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #1a1a2e;
+      font-size: 14px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--azul);
+    }
+
+    .hdr-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon i {
+      font-size: 26px;
+      color: var(--azul);
+    }
+
+    .brand-text h1 {
+      font-size: 19px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: #8fa4d8;
+      margin-top: 2px;
+    }
+
+    .hdr-contact {
+      font-size: 12px;
+      color: #8fa4d8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .hdr-contact span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav {
+      display: flex;
+      padding: 0 28px;
+    }
+
+    nav a {
+      color: #a8bfe8;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: white;
+      border-bottom-color: var(--dorado);
+    }
+
+    /* ── VISTAS ── */
+    .vista {
+      display: none;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    /* ── ACCESOS RÁPIDOS ── */
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 20px 32px;
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ql {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .ql:hover {
+      border-color: var(--azul2);
+      box-shadow: 0 2px 8px rgba(27, 55, 110, 0.1);
+    }
+
+    .ql i {
+      font-size: 24px;
+      color: var(--azul2);
+    }
+
+    .ql span {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* ── DOS COLUMNAS INICIO ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 28px;
+      padding: 28px 32px;
+    }
+
+    .sec-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-label i {
+      font-size: 15px;
+      color: var(--azul2);
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .aviso {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .aviso-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .t-aviso {
+      background: #E1F5EE;
+      color: #0F6E56;
+    }
+
+    .t-urgente {
+      background: #FCEBEB;
+      color: #A32D2D;
+    }
+
+    .t-info {
+      background: #E6F1FB;
+      color: #185FA5;
+    }
+
+    .t-evento {
+      background: #EEEDFE;
+      color: #3C3489;
+    }
+
+    .aviso-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .aviso-body {
+      padding: 0 16px 16px;
+    }
+
+    .aviso-body p {
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .aviso-body strong {
+      font-weight: 600;
+    }
+
+    .noticia {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .noticia:last-child {
+      border-bottom: none;
+    }
+
+    .noticia-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 6px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .noticia-img i {
+      font-size: 24px;
+      color: var(--muted);
+    }
+
+    .noticia-info p {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .noticia-info span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ver-mas {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      color: var(--azul2);
+      font-weight: 500;
+      margin-top: 12px;
+    }
+
+    .ver-mas:hover {
+      color: var(--dorado);
+    }
+
+    /* lateral */
+    .side-section {
+      margin-bottom: 24px;
+    }
+
+    .event {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .event:last-child {
+      border-bottom: none;
+    }
+
+    .event-date {
+      background: var(--azul);
+      color: white;
+      border-radius: 6px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .event-date .day {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .event-date .mon {
+      font-size: 9px;
+      color: #8fa4d8;
+      text-transform: uppercase;
+    }
+
+    .event-info p {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .event-info span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .apo-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .apo-link:hover {
+      border-color: var(--azul2);
+      background: #f0f3f9;
+    }
+
+    .apo-link i {
+      font-size: 17px;
+      color: var(--azul2);
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 5px 0;
+    }
+
+    .contacto-item i {
+      font-size: 15px;
+      color: var(--azul2);
+    }
+
+    /* ── VISTA PAGOS ── */
+    .pagos-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 32px;
+    }
+
+    .pagos-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pagos-header h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--azul);
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      background: white;
+      cursor: pointer;
+      transition: border-color 0.2s;
+      margin-bottom: 24px;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--azul2);
+    }
+
+    .upload-zone i {
+      font-size: 36px;
+      color: var(--azul2);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .upload-zone p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .upload-zone strong {
+      color: var(--azul);
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .btn-upload {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--azul);
+      color: white;
+      padding: 9px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-upload:hover {
+      background: var(--azul2);
+    }
+
+    .torres-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 7px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--muted);
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--azul2);
+      color: var(--azul);
+    }
+
+    .tab-btn.activo {
+      background: var(--azul);
+      color: white;
+      border-color: var(--azul);
+    }
+
+    .mes-selector {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mes-selector label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mes-selector select {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-family: inherit;
+      background: white;
+      cursor: pointer;
+    }
+
+    .resumen-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .res-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .res-card .label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    .res-card .valor {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .res-card.verde .valor {
+      color: var(--green);
+    }
+
+    .res-card.rojo .valor {
+      color: var(--red);
+    }
+
+    .res-card.azul .valor {
+      color: var(--azul);
+    }
+
+    .tabla-wrap {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #b5507a;
+      color: white;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    thead th:nth-child(2),
+    thead th:nth-child(3),
+    thead th:nth-child(4) {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fdf0f5;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    tbody td:nth-child(2) {
+      text-align: center;
+      font-weight: 500;
+    }
+
+    tbody td:nth-child(3),
+    tbody td:nth-child(4) {
+      text-align: center;
+    }
+
+    .badge-debe {
+      display: inline-block;
+      background: #fce4e4;
+      color: #c0392b;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-pagado {
+      display: inline-block;
+      background: #e4f7ea;
+      color: #1a7a3c;
+      padding: 3px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tabla-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: white;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tabla-footer span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabla-footer strong {
+      color: var(--azul);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+    }
+
+    .empty-state i {
+      font-size: 48px;
+      color: #d1d5db;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .empty-state p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--azul2);
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .btn-back:hover {
+      background: #f0f3f9;
+      border-color: var(--azul2);
+    }
+
+    /* INSTRUCCIONES EXCEL */
+    .instrucciones {
+      background: #fffbf0;
+      border: 1px solid #f0d080;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #5a4a00;
+    }
+
+    .instrucciones strong {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .instrucciones ul {
+      padding-left: 18px;
+    }
+
+    .instrucciones li {
+      margin-bottom: 4px;
+    }
+
+    .instrucciones code {
+      background: #fff3c0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--azul);
+      color: #8fa4d8;
+      text-align: center;
+      padding: 18px 32px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    footer a {
+      color: var(--dorado);
+    }
+
+    @media (max-width: 768px) {
+      .quick-links {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 14px 16px;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
+      }
+
+      .hdr-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .hdr-contact {
+        align-items: flex-start;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        padding: 0 12px;
+      }
+
+      nav a {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .pagos-wrap {
+        padding: 20px 16px;
+      }
+
+      .resumen-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="brand-icon"><i class="ti ti-school"></i></div>
+        <div class="brand-text">
+          <h1>Salesiano Valparaíso</h1>
+          <p>Buenos Cristianos y Honestos Ciudadanos</p>
+        </div>
+      </div>
+      <div class="hdr-contact">
+        <span><i class="ti ti-phone"></i> +56 32 225 5506</span>
+        <span><i class="ti ti-mail"></i> comunicaciones@salesianovalparaiso.cl</span>
+      </div>
+    </div>
+    <nav>
+      <a class="active" onclick="mostrarVista('inicio')">Inicio</a>
+    </nav>
+  </header>
+
+  <!-- ══════════ VISTA: INICIO ══════════ -->
+  <div id="vista-inicio" class="vista activa">
+    <div class="quick-links">
+      <div class="ql" onclick="mostrarVista('infogeneral')">
+        <i class="ti ti-info-circle"></i><span>Información general</span>
+      </div>
+      <div class="ql" onclick="mostrarVista('pagos')">
+        <i class="ti ti-credit-card"></i><span>Pago de mensualidad</span>
+      </div>
+      <div class="ql" onclick="mostrarVista('deudas')">
+        <i class="ti ti-alert-circle"></i><span>Consulta tu deuda</span>
+      </div>
+      <div class="ql" onclick="mostrarVista('reglamento')">
+        <i class="ti ti-book"></i><span>Reglamento del colegio</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <p class="sec-label"><i class="ti ti-speakerphone"></i> Avisos</p>
+
+        <div class="aviso">
+          <div class="aviso-head"><span class="tag t-aviso">Útiles escolares</span><span class="aviso-date">22 Dic
+              2025</span></div>
+          <div class="aviso-body">
+            <p><strong>Comunicado oficial:</strong> Se publican las listas de útiles escolares para el año académico
+              2026. Revisa los materiales según tu nivel en la sección Apoderados.</p>
+          </div>
+        </div>
+        <div class="aviso">
+          <div class="aviso-head"><span class="tag t-urgente">Pago</span><span class="aviso-date">01 Mar 2026</span>
+          </div>
+          <div class="aviso-body">
+            <p>Recordamos a los apoderados que el <strong>vencimiento de mensualidad</strong> es el día 10 de cada mes.
+              Quienes tengan convenio de pago deben revisar sus fechas.</p>
+          </div>
+        </div>
+        <div class="aviso">
+          <div class="aviso-head"><span class="tag t-info">Admisión 2027</span><span class="aviso-date">15 Abr
+              2026</span></div>
+          <div class="aviso-body">
+            <p>El proceso de <strong>admisión para el año 2027</strong> comenzará en agosto de 2026. Las familias
+              interesadas pueden revisar los requisitos en la sección Admisión.</p>
+          </div>
+        </div>
+        <div class="aviso">
+          <div class="aviso-head"><span class="tag t-evento">Actividad</span><span class="aviso-date">10 May 2026</span>
+          </div>
+          <div class="aviso-body">
+            <p>Con gran participación se celebró el <strong>Día del Estudiante Salesiano 2026</strong>: jornada de
+              alegría, juego y fraternidad.</p>
+          </div>
+        </div>
+
+        <p class="sec-label" style="margin-top:28px"><i class="ti ti-news"></i> Noticias recientes</p>
+        <div class="noticia">
+          <div class="noticia-img"><i class="ti ti-confetti"></i></div>
+          <div class="noticia-info">
+            <p>¡Alegría, Juego y Fraternidad!: Salesianos Valparaíso celebró el Día del Estudiante Salesiano</p><span>12
+              May 2026</span>
+          </div>
+        </div>
+        <div class="noticia">
+          <div class="noticia-img"><i class="ti ti-anchor"></i></div>
+          <div class="noticia-info">
+            <p>Orgullo Porteño: Salesianos rinde homenaje a las Glorias Navales 2026</p><span>21 May 2026</span>
+          </div>
+        </div>
+        <div class="noticia">
+          <div class="noticia-img"><i class="ti ti-book-2"></i></div>
+          <div class="noticia-info">
+            <p>Letras que inspiran: Salesianos celebró el Día del Libro con creatividad y fraternidad</p><span>24 Abr
+              2026</span>
+          </div>
+        </div>
+        <div class="noticia">
+          <div class="noticia-img"><i class="ti ti-users"></i></div>
+          <div class="noticia-info">
+            <p>Valparaíso fue sede de Reunión Zonal de Consejos de Coordinación</p><span>18 Abr 2026</span>
+          </div>
+        </div>
+        <a href="#" class="ver-mas">Ver todas las noticias →</a>
+      </div>
+
+      <div>
+        <div class="side-section">
+          <p class="sec-label"><i class="ti ti-calendar"></i> Próximos eventos</p>
+          <div class="event">
+            <div class="event-date"><span class="day">21</span><span class="mon">May</span></div>
+            <div class="event-info">
+              <p>Desfile Glorias Navales</p><span>Ceremonia oficial</span>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">06</span><span class="mon">Jun</span></div>
+            <div class="event-info">
+              <p>Consejo de curso apoderados</p><span>19:00 hrs</span>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">16</span><span class="mon">Ago</span></div>
+            <div class="event-info">
+              <p>Conmemoración natalicio de Don Bosco</p><span>Acto oficial</span>
+            </div>
+          </div>
+          <div class="event">
+            <div class="event-date"><span class="day">18</span><span class="mon">Sep</span></div>
+            <div class="event-info">
+              <p>Acto de Fiestas Patrias</p><span>Patio central, 10:00 hrs</span>
+            </div>
+          </div>
+          <a href="#" class="ver-mas">Ver calendario completo →</a>
+        </div>
+        <div class="side-section">
+          <p class="sec-label"><i class="ti ti-id-badge"></i> Apoderados</p>
+          <div class="apo-link" onclick="mostrarVista('pagos')"><i class="ti ti-credit-card"></i> Pagar mensualidad
+          </div>
+          <div class="apo-link" onclick="mostrarVista('deudas')"><i class="ti ti-receipt-2"></i> Consultar deuda</div>
+          <div class="apo-link" onclick="mostrarVista('reglamento')"><i class="ti ti-book"></i> Reglamento del colegio</div>
+          <div class="apo-link"><i class="ti ti-file-download"></i> Material Ed. Básica</div>
+          <div class="apo-link"><i class="ti ti-file-download"></i> Material Ed. Media</div>
+          <div class="apo-link"><i class="ti ti-brand-google"></i> Google Classroom</div>
+        </div>
+        <div class="side-section">
+          <p class="sec-label"><i class="ti ti-map-pin"></i> Contacto</p>
+          <div class="contacto-item"><i class="ti ti-home"></i> Pasaje Don Bosco 88, Valparaíso</div>
+          <div class="contacto-item"><i class="ti ti-phone"></i> +56 32 225 5506</div>
+          <div class="contacto-item"><i class="ti ti-mail"></i> comunicaciones@salesianovalparaiso.cl</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VISTA: PAGOS ══════════ -->
+  <div id="vista-pagos" class="vista">
+    <div class="pagos-wrap">
+      <div class="pagos-header">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="btn-back" onclick="mostrarVista('inicio')"><i class="ti ti-arrow-left"></i> Volver</button>
+          <h2>Pago de Mensualidad</h2>
+        </div>
+        <div class="mes-selector">
+          <label>Mes:</label>
+          <select id="selectMes" onchange="renderTabla()">
+            <option>Enero</option>
+            <option>Febrero</option>
+            <option>Marzo</option>
+            <option>Abril</option>
+            <option selected>Mayo</option>
+            <option>Junio</option>
+            <option>Julio</option>
+            <option>Agosto</option>
+            <option>Septiembre</option>
+            <option>Octubre</option>
+            <option>Noviembre</option>
+            <option>Diciembre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="instrucciones">
+        <strong><i class="ti ti-info-circle" style="margin-right:5px"></i> ¿Cómo preparar el Excel?</strong>
+        <ul>
+          <li>Cada <strong>hoja</strong> del Excel debe ser una torre o curso (ej: <code>T1</code>, <code>T2</code>,
+            <code>Curso 1A</code>…)</li>
+          <li>Las columnas deben llamarse: <code>Nombre</code> · <code>Depto</code> · <code>Pago</code> ·
+            <code>Fecha</code></li>
+          <li>En la columna <code>Pago</code> escribe el monto (ej: <code>15000</code>) si pagó, o deja en blanco /
+            escribe <code>DEBE</code> si no.</li>
+          <li>En <code>Fecha</code> escribe la fecha de pago (ej: <code>06/05/2026</code>)</li>
+        </ul>
+      </div>
+
+      <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <i class="ti ti-file-spreadsheet"></i>
+        <p><strong>Haz clic aquí o arrastra tu archivo Excel</strong></p>
+        <p style="margin-top:6px;font-size:12px">Formatos aceptados: .xlsx · .xls</p>
+        <button class="btn-upload" onclick="event.stopPropagation();document.getElementById('fileInput').click()">
+          <i class="ti ti-upload" style="margin-right:6px"></i> Seleccionar archivo
+        </button>
+        <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="leerExcel(event)">
+        <p id="nombreArchivo" style="margin-top:10px;font-size:12px;color:#2b3f6e;font-weight:500"></p>
+      </div>
+
+      <div class="resumen-cards" id="resumenCards" style="display:none">
+        <div class="res-card azul">
+          <div class="label">Total registros</div>
+          <div class="valor" id="resTotal">0</div>
+        </div>
+        <div class="res-card verde">
+          <div class="label">Pagaron</div>
+          <div class="valor" id="resPagaron">0</div>
+        </div>
+        <div class="res-card rojo">
+          <div class="label">Deben</div>
+          <div class="valor" id="resDeben">0</div>
+        </div>
+      </div>
+
+      <div class="torres-tabs" id="torresTabs"></div>
+      <div id="tablaContainer">
+        <div class="empty-state">
+          <i class="ti ti-table-import"></i>
+          <p>Sube un archivo Excel para ver el estado de pagos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VISTA: DEUDAS ══════════ -->
+  <div id="vista-deudas" class="vista">
+    <div class="pagos-wrap">
+      <div class="pagos-header">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="btn-back" onclick="mostrarVista('inicio')"><i class="ti ti-arrow-left"></i> Volver</button>
+          <h2>Consulta de Deuda</h2>
+        </div>
+      </div>
+
+      <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:20px">
+        <p style="font-size:14px;font-weight:500;margin-bottom:14px;color:var(--azul)">
+          <i class="ti ti-search" style="margin-right:6px"></i>Buscar por nombre o número de departamento
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="buscarInput" placeholder="Ej: García o 101..."
+            style="flex:1;min-width:200px;padding:9px 14px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:inherit"
+            oninput="buscarDeuda()">
+          <button class="btn-upload" onclick="buscarDeuda()"><i class="ti ti-search" style="margin-right:4px"></i>
+            Buscar</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">Primero sube el Excel en "Pago de mensualidad" para
+          que aparezcan los datos.</p>
+      </div>
+
+      <div id="resultadoBusqueda">
+        <div class="empty-state"><i class="ti ti-user-search"></i>
+          <p>Ingresa un nombre o número de departamento para consultar</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VISTA: INFORMACIÓN GENERAL ══════════ -->
+  <div id="vista-infogeneral" class="vista">
+    <div class="pagos-wrap">
+      <div class="pagos-header">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="btn-back" onclick="mostrarVista('inicio')"><i class="ti ti-arrow-left"></i> Volver</button>
+          <h2>Información General</h2>
+        </div>
+      </div>
+
+      <!-- Visor PDF desde servidor -->
+      <div id="pdfVisor" style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:12px 18px;border-bottom:1px solid var(--border);background:#f8f9fb">
+          <span style="font-size:13px;font-weight:600;color:var(--azul)"><i class="ti ti-file-type-pdf" style="margin-right:6px;color:#e53e3e"></i>Información General del Colegio</span>
+        </div>
+        <div id="pdfEmpty" style="text-align:center;padding:60px;color:var(--muted)">
+          <i class="ti ti-file-info" style="font-size:48px;display:block;margin-bottom:14px"></i>
+          <p style="font-size:15px;font-weight:500;margin-bottom:6px">Documento no disponible aún</p>
+          <p style="font-size:13px">El administrador del colegio aún no ha subido este documento.</p>
+        </div>
+        <iframe id="pdfFrame" src="uploads/pdfs/info-general.pdf" style="width:100%;height:780px;border:none;display:none" title="Información General"
+          onload="this.style.display='block';document.getElementById('pdfEmpty').style.display='none'"
+          onerror="this.style.display='none';document.getElementById('pdfEmpty').style.display='block'">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VISTA: REGLAMENTO ══════════ -->
+  <div id="vista-reglamento" class="vista">
+    <div class="pagos-wrap">
+      <div class="pagos-header">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="btn-back" onclick="mostrarVista('inicio')"><i class="ti ti-arrow-left"></i> Volver</button>
+          <h2>Reglamento del Colegio</h2>
+        </div>
+      </div>
+
+      <!-- Visor PDF desde servidor -->
+      <div id="regVisor" style="background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:12px 18px;border-bottom:1px solid var(--border);background:#f8f9fb">
+          <span style="font-size:13px;font-weight:600;color:var(--azul)"><i class="ti ti-file-type-pdf" style="margin-right:6px;color:#e53e3e"></i>Reglamento del Colegio Salesiano Valparaíso</span>
+        </div>
+        <div id="regEmpty" style="text-align:center;padding:60px;color:var(--muted)">
+          <i class="ti ti-book-2" style="font-size:48px;display:block;margin-bottom:14px"></i>
+          <p style="font-size:15px;font-weight:500;margin-bottom:6px">Documento no disponible aún</p>
+          <p style="font-size:13px">El administrador del colegio aún no ha subido este documento.</p>
+        </div>
+        <iframe id="regFrame" src="uploads/pdfs/reglamento.pdf" style="width:100%;height:780px;border:none;display:none" title="Reglamento del Colegio"
+          onload="this.style.display='block';document.getElementById('regEmpty').style.display='none'"
+          onerror="this.style.display='none';document.getElementById('regEmpty').style.display='block'">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    © 2026 Salesiano Valparaíso · Salesianos de Don Bosco en Chile ·
+    <a href="https://www.salesianos.cl" target="_blank">www.salesianos.cl</a>
+  </footer>
+
+  <script>
+    let datosExcel = {};
+    let torreaActiva = '';
+
+    function cargarPDF(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfNombre').textContent = '📄 ' + file.name;
+      document.getElementById('pdfTitulo').textContent = file.name;
+      document.getElementById('pdfUploadZone').style.display = 'none';
+      document.getElementById('pdfEmpty').style.display = 'none';
+      document.getElementById('pdfVisor').style.display = 'block';
+    }
+
+    function cargarReglamento(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById('regFrame').src = url;
+      document.getElementById('regNombre').textContent = '📄 ' + file.name;
+      document.getElementById('regTitulo').textContent = file.name;
+      document.getElementById('regUploadZone').style.display = 'none';
+      document.getElementById('regEmpty').style.display = 'none';
+      document.getElementById('regVisor').style.display = 'block';
+    }
+
+    function mostrarVista(nombre) {
+      document.querySelectorAll('.vista').forEach(v => v.classList.remove('activa'));
+      document.getElementById('vista-' + nombre).classList.add('activa');
+      window.scrollTo(0, 0);
+    }
+
+    function leerExcel(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('nombreArchivo').textContent = '📄 ' + file.name;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
+        datosExcel = {};
+        wb.SheetNames.forEach(sheet => {
+          const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheet], { defval: '' });
+          datosExcel[sheet] = rows;
+        });
+        torreaActiva = Object.keys(datosExcel)[0] || '';
+        renderTabs();
+        renderTabla();
+        renderResumen();
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function renderTabs() {
+      const tabs = document.getElementById('torresTabs');
+      tabs.innerHTML = '';
+      Object.keys(datosExcel).forEach(nombre => {
+        const btn = document.createElement('button');
+        btn.className = 'tab-btn' + (nombre === torreaActiva ? ' activo' : '');
+        btn.textContent = nombre;
+        btn.onclick = () => { torreaActiva = nombre; renderTabs(); renderTabla(); renderResumen(); };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function getVal(r, ...keys) {
+      for (const k of keys) {
+        const found = Object.keys(r).find(rk => rk.trim().toLowerCase() === k.toLowerCase());
+        if (found !== undefined) return r[found];
+      }
+      return '';
+    }
+
+    function renderTabla() {
+      const container = document.getElementById('tablaContainer');
+      if (!torreaActiva || !datosExcel[torreaActiva]) {
+        container.innerHTML = '<div class="empty-state"><i class="ti ti-table-import"></i><p>Sube un archivo Excel para ver el estado de pagos</p></div>';
+        return;
+      }
+      const mes = document.getElementById('selectMes').value;
+      const rows = datosExcel[torreaActiva].filter(r => getVal(r, 'Nombre', 'nombre', 'NOMBRE'));
+      let totalMonto = 0;
+
+      const filas = rows.map(r => {
+        const nombre = getVal(r, 'Nombre', 'nombre', 'NOMBRE');
+        const depto = getVal(r, 'Depto', 'depto', 'DEPTO', 'Departamento');
+        const pago = getVal(r, 'Pago', 'pago', 'PAGO', mes) || '';
+        const fecha = getVal(r, 'Fecha', 'fecha', 'FECHA') || '';
+        const pagado = pago !== '' && String(pago).trim().toUpperCase() !== 'DEBE';
+        let montoStr = '';
+        if (pagado) {
+          const num = parseFloat(String(pago).replace(/[^0-9.-]/g, ''));
+          if (!isNaN(num)) { totalMonto += num; montoStr = '$' + num.toLocaleString('es-CL'); }
+          else montoStr = String(pago);
+        }
+        return `<tr>
+        <td>${nombre}</td>
+        <td>${depto}</td>
+        <td>${pagado ? `<span class="badge-pagado">${montoStr}</span>` : `<span class="badge-debe">DEBE</span>`}</td>
+        <td style="color:var(--muted);font-size:12px">${pagado ? fecha : ''}</td>
+      </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Nombre</th><th>Depto</th><th>Pago (${mes})</th><th>Fecha</th></tr></thead>
+          <tbody>${filas || '<tr><td colspan="4" style="text-align:center;padding:20px;color:var(--muted)">Sin datos en esta hoja</td></tr>'}</tbody>
+        </table>
+        <div class="tabla-footer">
+          <span>Hoja: <strong>${torreaActiva}</strong> · ${rows.length} registros</span>
+          <span>Total recaudado: <strong>$${totalMonto.toLocaleString('es-CL')}</strong></span>
+        </div>
+      </div>`;
+    }
+
+    function renderResumen() {
+      const cards = document.getElementById('resumenCards');
+      if (!Object.keys(datosExcel).length) { cards.style.display = 'none'; return; }
+      cards.style.display = 'grid';
+      let total = 0, pagaron = 0, deben = 0;
+      Object.values(datosExcel).forEach(rows => {
+        rows.forEach(r => {
+          const nombre = getVal(r, 'Nombre', 'nombre', 'NOMBRE');
+          if (!nombre) return;
+          const pago = getVal(r, 'Pago', 'pago', 'PAGO') || '';
+          total++;
+          (pago !== '' && String(pago).trim().toUpperCase() !== 'DEBE') ? pagaron++ : deben++;
+        });
+      });
+      document.getElementById('resTotal').textContent = total;
+      document.getElementById('resPagaron').textContent = pagaron;
+      document.getElementById('resDeben').textContent = deben;
+    }
+
+    function buscarDeuda() {
+      const q = document.getElementById('buscarInput').value.trim().toLowerCase();
+      const container = document.getElementById('resultadoBusqueda');
+      if (!q) { container.innerHTML = '<div class="empty-state"><i class="ti ti-user-search"></i><p>Ingresa un nombre o número de departamento para consultar</p></div>'; return; }
+      if (!Object.keys(datosExcel).length) { container.innerHTML = '<div class="empty-state"><i class="ti ti-alert-triangle" style="color:#e8a020"></i><p>No hay datos cargados. Ve a "Pago de mensualidad" y sube el Excel primero.</p></div>'; return; }
+
+      let resultados = [];
+      Object.entries(datosExcel).forEach(([hoja, rows]) => {
+        rows.forEach(r => {
+          const nombre = String(getVal(r, 'Nombre', 'nombre', 'NOMBRE') || '');
+          const depto = String(getVal(r, 'Depto', 'depto', 'DEPTO', 'Departamento') || '');
+          if (!nombre) return;
+          if (nombre.toLowerCase().includes(q) || depto.toLowerCase().includes(q)) {
+            const pago = getVal(r, 'Pago', 'pago', 'PAGO') || '';
+            const fecha = getVal(r, 'Fecha', 'fecha', 'FECHA') || '';
+            resultados.push({ nombre, depto, pago, fecha, hoja });
+          }
+        });
+      });
+
+      if (!resultados.length) { container.innerHTML = `<div class="empty-state"><i class="ti ti-mood-sad"></i><p>No se encontraron resultados para "<strong>${q}</strong>"</p></div>`; return; }
+
+      const filas = resultados.map(r => {
+        const pagado = r.pago !== '' && String(r.pago).trim().toUpperCase() !== 'DEBE';
+        const num = pagado ? parseFloat(String(r.pago).replace(/[^0-9.-]/g, '')) : 0;
+        const montoStr = pagado ? '$' + num.toLocaleString('es-CL') : '';
+        return `<tr>
+        <td>${r.nombre}</td><td>${r.depto}</td>
+        <td style="text-align:center;font-size:12px;color:var(--muted)">${r.hoja}</td>
+        <td style="text-align:center">${pagado ? `<span class="badge-pagado">${montoStr}</span>` : `<span class="badge-debe">DEBE</span>`}</td>
+        <td style="text-align:center;color:var(--muted);font-size:12px">${r.fecha}</td>
+      </tr>`;
+      }).join('');
+
+      container.innerHTML = `
+      <div class="tabla-wrap">
+        <table>
+          <thead><tr><th>Nombre</th><th>Depto</th><th style="text-align:center">Hoja</th><th style="text-align:center">Estado</th><th style="text-align:center">Fecha</th></tr></thead>
+          <tbody>${filas}</tbody>
+        </table>
+        <div class="tabla-footer"><span>${resultados.length} resultado(s) encontrado(s)</span></div>
+      </div>`;
+    }
+
+    // Drag & Drop (solo si se muestra la zona de subida manual)
+    const dz = document.getElementById('dropZone');
+    if (dz) {
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.style.borderColor = '#2b3f6e'; });
+      dz.addEventListener('dragleave', () => { dz.style.borderColor = ''; });
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.style.borderColor = '';
+        const f = e.dataTransfer.files[0];
+        if (f) leerExcel({ target: { files: [f] } });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('buscarInput').addEventListener('keyup', e => { if (e.key === 'Enter') buscarDeuda(); });
+
+      // Cargar Excel automáticamente desde el servidor
+      cargarExcelServidor();
+    });
+
+    async function cargarExcelServidor() {
+      try {
+        const resp = await fetch('uploads/excel/pagos.xlsx', { method: 'HEAD' });
+        if (!resp.ok) return; // archivo no existe aún
+        const r2 = await fetch('uploads/excel/pagos.xlsx');
+        const buffer = await r2.arrayBuffer();
+        const wb = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+        datosExcel = {};
+        wb.SheetNames.forEach(sheet => {
+          datosExcel[sheet] = XLSX.utils.sheet_to_json(wb.Sheets[sheet], { defval: '' });
+        });
+        torreaActiva = Object.keys(datosExcel)[0] || '';
+        // Ocultar zona de subida manual y mostrar indicador de archivo del servidor
+        const dz = document.getElementById('dropZone');
+        if (dz) {
+          dz.innerHTML = `<i class="ti ti-circle-check" style="font-size:36px;color:#1a7a3c;display:block;margin-bottom:8px"></i>
+            <p style="font-size:14px;color:#1a7a3c;font-weight:500">Excel de pagos cargado desde el servidor</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:4px">Actualizado por el administrador del colegio</p>`;
+          dz.style.cursor = 'default';
+          dz.onclick = null;
+        }
+        renderTabs();
+        renderTabla();
+        renderResumen();
+      } catch (e) {
+        // No hay Excel en el servidor aún — la zona de subida manual queda visible
+      }
+    }
+  </script>
+</body>
+
+</html>

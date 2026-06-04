@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Salesiano Valparaíso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --azul: #1a2744; --azul2: #2b3f6e; --dorado: #e8a020;
+      --bg: #f5f6fa; --card: #ffffff; --muted: #6b7280; --border: #e2e6ee;
+      --green: #1a7a3c; --red: #c0392b;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: #1a1a2e; font-size: 14px; min-height: 100vh; }
+
+    /* LOGIN */
+    #loginOverlay {
+      position: fixed; inset: 0; background: var(--azul);
+      display: flex; align-items: center; justify-content: center; z-index: 999;
+    }
+    .login-box {
+      background: white; border-radius: 16px; padding: 40px 36px; width: 360px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .login-logo { text-align: center; margin-bottom: 28px; }
+    .login-logo i { font-size: 40px; color: var(--azul); }
+    .login-logo h2 { font-size: 18px; font-weight: 600; color: var(--azul); margin-top: 10px; }
+    .login-logo p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+    .field input {
+      width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    .field input:focus { outline: none; border-color: var(--azul2); }
+    .btn-login {
+      width: 100%; background: var(--azul); color: white; border: none;
+      padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      cursor: pointer; font-family: inherit; transition: background 0.15s; margin-top: 8px;
+    }
+    .btn-login:hover { background: var(--azul2); }
+    #loginError { color: var(--red); font-size: 12px; text-align: center; margin-top: 10px; display: none; }
+
+    /* HEADER ADMIN */
+    header { background: var(--azul); padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand i { font-size: 26px; color: var(--dorado); }
+    .brand-text h1 { font-size: 17px; font-weight: 600; color: white; }
+    .brand-text p { font-size: 11px; color: #8fa4d8; margin-top: 2px; }
+    .btn-logout {
+      background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 16px; border-radius: 7px; font-size: 13px; cursor: pointer;
+      font-family: inherit; transition: background 0.15s;
+    }
+    .btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+    /* MAIN */
+    main { max-width: 860px; margin: 0 auto; padding: 32px 24px; }
+    .page-title { font-size: 22px; font-weight: 600; color: var(--azul); margin-bottom: 6px; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+
+    /* CARDS */
+    .upload-card {
+      background: white; border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 24px; overflow: hidden;
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 22px; border-bottom: 1px solid var(--border); background: #f8f9fb;
+    }
+    .card-header i { font-size: 22px; color: var(--azul2); }
+    .card-header h3 { font-size: 15px; font-weight: 600; color: var(--azul); }
+    .card-header p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .card-body { padding: 22px; }
+
+    .drop-zone {
+      border: 2px dashed var(--border); border-radius: 10px; padding: 28px 20px;
+      text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+      margin-bottom: 16px;
+    }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--azul2); background: #f0f4ff; }
+    .drop-zone i { font-size: 32px; color: var(--azul2); display: block; margin-bottom: 8px; }
+    .drop-zone p { font-size: 13px; color: var(--muted); }
+    .drop-zone strong { color: var(--azul); }
+
+    .btn-subir {
+      background: var(--azul); color: white; border: none; padding: 9px 20px;
+      border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer;
+      font-family: inherit; transition: background 0.15s; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .btn-subir:hover { background: var(--azul2); }
+    .btn-subir:disabled { background: #aaa; cursor: not-allowed; }
+
+    .estado {
+      margin-top: 14px; padding: 12px 16px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; display: none; align-items: center; gap: 8px;
+    }
+    .estado.ok { background: #e8f5ee; color: var(--green); display: flex; }
+    .estado.error { background: #fdecea; color: var(--red); display: flex; }
+    .estado.cargando { background: #eef2ff; color: var(--azul2); display: flex; }
+
+    .archivo-actual {
+      background: #f8f9fb; border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 14px; font-size: 12px; color: var(--muted);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .archivo-actual i { color: var(--azul2); }
+    .archivo-actual strong { color: var(--azul); }
+
+    /* INSTRUCCIONES */
+    .instrucciones {
+      background: #eef4ff; border: 1px solid #c7d9f5; border-radius: 10px;
+      padding: 16px 18px; margin-bottom: 24px; font-size: 13px; line-height: 1.7;
+    }
+    .instrucciones strong { color: var(--azul); }
+    .instrucciones code {
+      background: #dce8f8; padding: 1px 6px; border-radius: 4px;
+      font-size: 12px; color: #1a4080;
+    }
+    .instrucciones ul { padding-left: 20px; }
+
+    footer { text-align: center; padding: 20px; font-size: 12px; color: var(--muted); margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <div class="login-logo">
+      <i class="ti ti-shield-lock"></i>
+      <h2>Panel de Administración</h2>
+      <p>Salesiano Valparaíso · Acceso restringido</p>
+    </div>
+    <div class="field">
+      <label>Usuario</label>
+      <input type="text" id="inputUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" id="inputPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn-login" onclick="login()">
+      <i class="ti ti-login" style="margin-right:6px"></i> Ingresar
+    </button>
+    <p id="loginError"><i class="ti ti-alert-circle"></i> Usuario o contraseña incorrectos</p>
+  </div>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="brand">
+    <i class="ti ti-settings"></i>
+    <div class="brand-text">
+      <h1>Panel de Administración</h1>
+      <p>Salesiano Valparaíso — Solo personal autorizado</p>
+    </div>
+  </div>
+  <button class="btn-logout" onclick="logout()"><i class="ti ti-logout" style="margin-right:6px"></i> Cerrar sesión</button>
+</header>
+
+<!-- ══ CONTENIDO ══ -->
+<main>
+  <div class="page-title">Gestión de Archivos</div>
+  <div class="page-sub">Aquí puedes actualizar el Excel de pagos y los PDFs que ven los apoderados en el sitio principal.</div>
+
+  <!-- Instrucciones Excel -->
+  <div class="instrucciones">
+    <strong><i class="ti ti-info-circle" style="margin-right:5px"></i> Formato requerido del Excel:</strong>
+    <ul style="margin-top:8px">
+      <li>Cada <strong>hoja</strong> del Excel = una torre o curso (ej: <code>Torre 1</code>, <code>Curso 1A</code>)</li>
+      <li>Columnas: <code>Nombre</code> · <code>Depto</code> · <code>Pago</code> · <code>Fecha</code></li>
+      <li>En <code>Pago</code>: el monto si pagó (ej: <code>15000</code>) o vacío / <code>DEBE</code> si no pagó</li>
+      <li>En <code>Fecha</code>: fecha de pago (ej: <code>06/05/2026</code>)</li>
+    </ul>
+  </div>
+
+  <!-- ── EXCEL ── -->
+  <div class="upload-card">
+    <div class="card-header">
+      <i class="ti ti-file-spreadsheet"></i>
+      <div>
+        <h3>Excel de Pago de Mensualidad</h3>
+        <p>Reemplaza el archivo anterior. Los apoderados verán los datos actualizados de inmediato.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="excelActual" class="archivo-actual" style="display:none">
+        <i class="ti ti-circle-check" style="color:var(--green)"></i>
+        <span>Archivo actual: <strong id="excelNombreActual">pagos.xlsx</strong></span>
+      </div>
+      <div class="drop-zone" id="dzExcel" onclick="document.getElementById('inputExcel').click()"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="event.preventDefault();this.classList.remove('drag-over');subirArchivo(event.dataTransfer.files[0],'excel')">
+        <i class="ti ti-table-import"></i>
+        <p><strong>Haz clic o arrastra el archivo Excel</strong></p>
+        <p style="margin-top:4px;font-size:12px">Formatos: .xlsx · .xls</p>
+      </div>
+      <input type="file" id="inputExcel" accept=".xlsx,.xls" style="display:none" onchange="subirArchivo(this.files[0],'excel')">
+      <button class="btn-subir" id="btnExcel" onclick="document.getElementById('inputExcel').click()">
+        <i class="ti ti-upload"></i> Seleccionar Excel
+      </button>
+      <div class="estado" id="estadoExcel"></div>
+    </div>
+  </div>
+
+  <!-- ── PDF INFO GENERAL ── -->
+  <div class="upload-card">
+    <div class="card-header">
+      <i class="ti ti-file-type-pdf"></i>
+      <div>
+        <h3>PDF — Información General</h3>
+        <p>Aparece en la sección "Información General" del sitio de apoderados.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="infoActual" class="archivo-actual" style="display:none">
+        <i class="ti ti-circle-check" style="color:var(--green)"></i>
+        <span>Archivo actual: <strong>info-general.pdf</strong></span>
+      </div>
+      <div class="drop-zone" id="dzInfo" onclick="document.getElementById('inputInfo').click()"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="event.preventDefault();this.classList.remove('drag-over');subirArchivo(event.dataTransfer.files[0],'info')">
+        <i class="ti ti-file-upload"></i>
+        <p><strong>Haz clic o arrastra el PDF de información general</strong></p>
+        <p style="margin-top:4px;font-size:12px">Formato: .pdf</p>
+      </div>
+      <input type="file" id="inputInfo" accept=".pdf" style="display:none" onchange="subirArchivo(this.files[0],'info')">
+      <button class="btn-subir" onclick="document.getElementById('inputInfo').click()">
+        <i class="ti ti-upload"></i> Seleccionar PDF
+      </button>
+      <div class="estado" id="estadoInfo"></div>
+    </div>
+  </div>
+
+  <!-- ── PDF REGLAMENTO ── -->
+  <div class="upload-card">
+    <div class="card-header">
+      <i class="ti ti-book"></i>
+      <div>
+        <h3>PDF — Reglamento del Colegio</h3>
+        <p>Aparece en la sección "Reglamento del Colegio" del sitio de apoderados.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="reglActual" class="archivo-actual" style="display:none">
+        <i class="ti ti-circle-check" style="color:var(--green)"></i>
+        <span>Archivo actual: <strong>reglamento.pdf</strong></span>
+      </div>
+      <div class="drop-zone" id="dzRegl" onclick="document.getElementById('inputRegl').click()"
+        ondragover="event.preventDefault();this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="event.preventDefault();this.classList.remove('drag-over');subirArchivo(event.dataTransfer.files[0],'reglamento')">
+        <i class="ti ti-file-upload"></i>
+        <p><strong>Haz clic o arrastra el PDF del reglamento</strong></p>
+        <p style="margin-top:4px;font-size:12px">Formato: .pdf</p>
+      </div>
+      <input type="file" id="inputRegl" accept=".pdf" style="display:none" onchange="subirArchivo(this.files[0],'reglamento')">
+      <button class="btn-subir" onclick="document.getElementById('inputRegl').click()">
+        <i class="ti ti-upload"></i> Seleccionar PDF
+      </button>
+      <div class="estado" id="estadoRegl"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Panel de administración · Salesiano Valparaíso · Solo acceso autorizado</footer>
+
+<script>
+  // ══ CREDENCIALES ══
+  // IMPORTANTE: cambia estos valores antes de subir al servidor
+  const USUARIO = 'admin';
+  const CLAVE   = 'salesiano2026';
+
+  function login() {
+    const u = document.getElementById('inputUser').value.trim();
+    const p = document.getElementById('inputPass').value;
+    if (u === USUARIO && p === CLAVE) {
+      document.getElementById('loginOverlay').style.display = 'none';
+      sessionStorage.setItem('adminAuth', '1');
+      verificarArchivosExistentes();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+      document.getElementById('inputPass').value = '';
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem('adminAuth');
+    document.getElementById('loginOverlay').style.display = 'flex';
+  }
+
+  // Permitir login con Enter
+  document.addEventListener('keyup', e => {
+    if (e.key === 'Enter' && document.getElementById('loginOverlay').style.display !== 'none') login();
+  });
+
+  // Mantener sesión en recarga de página
+  if (sessionStorage.getItem('adminAuth') === '1') {
+    document.getElementById('loginOverlay').style.display = 'none';
+    verificarArchivosExistentes();
+  }
+
+  // ══ VERIFICAR SI YA HAY ARCHIVOS EN EL SERVIDOR ══
+  async function verificarArchivosExistentes() {
+    const archivos = [
+      { url: '../uploads/excel/pagos.xlsx',       indicador: 'excelActual' },
+      { url: '../uploads/pdfs/info-general.pdf',  indicador: 'infoActual'  },
+      { url: '../uploads/pdfs/reglamento.pdf',    indicador: 'reglActual'  },
+    ];
+    for (const a of archivos) {
+      try {
+        const r = await fetch(a.url, { method: 'HEAD' });
+        if (r.ok) document.getElementById(a.indicador).style.display = 'flex';
+      } catch (_) {}
+    }
+  }
+
+  // ══ SUBIR ARCHIVO ══
+  async function subirArchivo(file, tipo) {
+    if (!file) return;
+
+    const config = {
+      excel:     { estadoId: 'estadoExcel', indicador: 'excelActual', ext: ['.xlsx','.xls'] },
+      info:      { estadoId: 'estadoInfo',  indicador: 'infoActual',  ext: ['.pdf'] },
+      reglamento:{ estadoId: 'estadoRegl',  indicador: 'reglActual',  ext: ['.pdf'] },
+    }[tipo];
+
+    const estadoEl = document.getElementById(config.estadoId);
+
+    // Validar extensión
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    if (!config.ext.includes(ext)) {
+      mostrarEstado(estadoEl, 'error', `Formato incorrecto. Se esperaba: ${config.ext.join(', ')}`);
+      return;
+    }
+
+    mostrarEstado(estadoEl, 'cargando', 'Subiendo archivo…');
+
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('tipo', tipo);
+    formData.append('token', CLAVE); // verificación básica en el servidor
+
+    try {
+      const resp = await fetch('upload.php', { method: 'POST', body: formData });
+      const data = await resp.json();
+      if (data.ok) {
+        mostrarEstado(estadoEl, 'ok', `✓ "${file.name}" subido correctamente`);
+        document.getElementById(config.indicador).style.display = 'flex';
+      } else {
+        mostrarEstado(estadoEl, 'error', 'Error: ' + (data.msg || 'No se pudo subir el archivo'));
+      }
+    } catch (e) {
+      mostrarEstado(estadoEl, 'error', 'Error de conexión con el servidor');
+    }
+  }
+
+  function mostrarEstado(el, tipo, msg) {
+    el.className = 'estado ' + tipo;
+    el.innerHTML = `<i class="ti ti-${tipo === 'ok' ? 'circle-check' : tipo === 'error' ? 'alert-circle' : 'loader-2'}"></i> ${msg}`;
+  }
+</script>
+</body>
+</html>
